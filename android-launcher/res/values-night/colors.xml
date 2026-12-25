@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night override keeps OLED pure black hierarchy identical -->
+    <color name="still_bg_oled">#FF000000</color>
+    <color name="still_surface">#FF0A0A0B</color>
+    <color name="still_surface_elevated">#FF141416</color>
+    <color name="still_border_hairline">#FF222225</color>
+    <color name="still_text_primary">#FFF4F4F0</color>
+    <color name="still_text_secondary">#FFA8A8A2</color>
+    <color name="still_text_muted">#FF767672</color>
+</resources>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Still — Minimalist Dark Android Theme</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .phone-frame {
+      width: 100%;
+      max-width: 344px;
+      aspect-ratio: 9 / 19.2;
+      border-radius: 42px;
+      padding: 10px;
+      background: linear-gradient(160deg, #2b2b2e 0%, #141416 45%, #232326 100%);
+      box-shadow: 0 28px 60px -20px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 33px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 220ms ease;
+    }
+    .wall-horizon {
+      background-image:
+        linear-gradient(180deg, transparent 61.8%, rgba(255,255,255,0.12) 62%, transparent 62.3%),
+        radial-gradient(120% 45% at 50% 62%, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 45%, transparent 100%);
+    }
+    .wall-dots {
+      background-image: radial-gradient(rgba(255,255,255,0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .phone-scroll::-webkit-scrollbar { width: 0px; height: 0px; }
+    .phone-scroll { scrollbar-width: none; }
+    .code-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Studio Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-medium tracking-tight text-[var(--foreground)]">
+          Still — Minimalist Dark Theme for Android
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">
+          Interactive AMOLED phone preview with essential status details, contrast verification, and live Android code export.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]">v1.0.0 · Dark Mode</span>
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]">API 26–35</span>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Interactive Android Phone Preview -->
+      <section class="lg:col-span-5 flex flex-col items-center gap-4">
+        <!-- Screen Switcher -->
+        <div role="tablist" aria-label="Phone screen" class="w-full max-w-[344px] flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-x-auto whitespace-nowrap">
+          <button type="button" data-screen="home" class="screen-tab flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Home</button>
+          <button type="button" data-screen="lock" class="screen-tab flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Lock</button>
+          <button type="button" data-screen="drawer" class="screen-tab flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Drawer</button>
+          <button type="button" data-screen="quick" class="screen-tab flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Quick</button>
+        </div>
+
+        <!-- Phone Device -->
+        <div class="phone-frame select-none">
+          <div id="phoneScreen" class="phone-screen" style="background-color:#000000; color:#F4F4F0;">
+            <!-- Punch-hole camera & Status Bar -->
+            <div class="relative flex items-center justify-between px-6 pt-3 pb-2 shrink-0 text-xs tabular-nums" id="statusBar" style="color:#A8A8A2;">
+              <span id="statusTime">09:41</span>
+              <div class="w-3 h-3 rounded-full bg-[#151517] border border-[#252528] absolute left-1/2 -translate-x-1/2 top-2.5"></div>
+              <div class="flex items-center gap-1.5">
+                <svg id="statusDndIcon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Do Not Disturb">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg id="statusWifiIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Wi-Fi">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+                </svg>
+                <svg id="statusSignalIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-label="Cellular">
+                  <rect x="2" y="16" width="3" height="6" rx="0.5"/><rect x="7" y="12" width="3" height="10" rx="0.5"/><rect x="12" y="8" width="3" height="14" rx="0.5"/><rect x="17" y="4" width="3" height="18" rx="0.5" opacity="0.45"/>
+                </svg>
+                <span id="statusBattText">84%</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Screen Body -->
+            <div id="phoneBody" class="flex-1 min-h-0 flex flex-col px-7 py-5 overflow-y-auto phone-scroll"></div>
+
+            <!-- Gesture Navigation Bar -->
+            <div class="pt-2 pb-3 flex justify-center shrink-0">
+              <button id="gestureHomeBtn" type="button" title="Return to Home" class="w-24 h-1 rounded-full transition opacity-50 hover:opacity-90" style="background:#F4F4F0;"></button>
+            </div>
+
+            <!-- Mindful Open Overlay -->
+            <div id="mindfulOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center px-8 text-center" style="background:rgba(0,0,0,0.94);">
+              <p class="text-xs uppercase tracking-[0.18em]" style="color:#767672;">Mindful pause</p>
+              <p id="mindfulAppName" class="text-2xl font-light mt-3" style="color:#F4F4F0;">App</p>
+              <p class="text-sm mt-3" style="color:#A8A8A2;">Do you really need to open this right now?</p>
+              <div id="mindfulRing" class="mt-7 text-3xl font-light tabular-nums" style="color:#F4F4F0;">3</div>
+              <div class="mt-8 flex items-center gap-3">
+                <button id="mindfulCancel" type="button" class="px-4 py-2 rounded-full text-xs border" style="border-color:#2c2c30; color:#F4F4F0;">Stay on Home</button>
+                <button id="mindfulProceed" type="button" class="px-4 py-2 rounded-full text-xs font-medium hidden" style="background:#F4F4F0; color:#000000;">Open</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-[var(--muted-foreground)] text-center max-w-[344px]">
+          Tap any favorite app to preview it, tap the focus note to edit it, or switch to Drawer to pin/unpin apps.
+        </p>
+      </section>
+
+      <!-- Right: Customizer, Contrast Audit & Export -->
+      <section class="lg:col-span-7 space-y-5 min-w-0">
+
+        <!-- Theme Customization Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Theme Controls</h2>
+            <button id="resetBtn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline underline-offset-4">Reset defaults</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Surface -->
+            <div class="space-y-2">
+              <div class="text-xs text-[var(--muted-foreground)]">Dark Surface</div>
+              <div class="flex flex-wrap gap-1.5" id="surfacePicker"></div>
+            </div>
+            <!-- Accent -->
+            <div class="space-y-2">
+              <div class="text-xs text-[var(--muted-foreground)]">Accent Tone</div>
+              <div class="flex flex-wrap gap-1.5" id="accentPicker"></div>
+            </div>
+            <!-- Wallpaper -->
+            <div class="space-y-2">
+              <div class="text-xs text-[var(--muted-foreground)]">Wallpaper Texture</div>
+              <div class="flex flex-wrap gap-1.5" id="wallpaperPicker"></div>
+            </div>
+            <!-- Font & Alignment -->
+            <div class="space-y-2">
+              <div class="text-xs text-[var(--muted-foreground)]">Typeface &amp; Alignment</div>
+              <div class="flex flex-wrap gap-1.5">
+                <div class="flex gap-1" id="fontPicker"></div>
+                <div class="flex gap-1" id="alignPicker"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Essential Details Toggles -->
+          <div class="pt-3 border-t border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)] mb-2.5">Essential Details on Home</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="detailToggles"></div>
+          </div>
+        </div>
+
+        <!-- Contrast Verification -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Dark Theme Contrast Check</h2>
+            <span class="text-xs text-[var(--muted-foreground)]" id="contrastSummary">WCAG on #000000</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="contrastGrid"></div>
+        </div>
+
+        <!-- Live Export Code -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap" role="tablist" aria-label="Export format">
+              <button type="button" data-code="colors" class="code-tab px-2.5 py-1 rounded-md text-xs font-medium transition">colors.xml</button>
+              <button type="button" data-code="themes" class="code-tab px-2.5 py-1 rounded-md text-xs font-medium transition">themes.xml</button>
+              <button type="button" data-code="compose" class="code-tab px-2.5 py-1 rounded-md text-xs font-medium transition">Theme.kt</button>
+              <button type="button" data-code="tokens" class="code-tab px-2.5 py-1 rounded-md text-xs font-medium transition">tokens.json</button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="copyCodeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:opacity-90 transition bg-[var(--background)] text-[var(--foreground)]">Copy</button>
+              <button id="downloadCodeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Download</button>
+            </div>
+          </div>
+          <pre id="codeOutput" class="code-scroll w-full overflow-x-auto max-h-64 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs leading-relaxed font-mono text-[var(--foreground)] m-0"></pre>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SURFACES = {
+      oled: { id: 'oled', label: 'OLED Black', bg: '#000000', surface: '#0A0A0B', elevated: '#141416', border: '#222225' },
+      graphite: { id: 'graphite', label: 'Graphite', bg: '#0B0B0C', surface: '#121214', elevated: '#1C1C1F', border: '#2B2B30' },
+      obsidian: { id: 'obsidian', label: 'Obsidian', bg: '#0D0C0A', surface: '#151311', elevated: '#1F1C18', border: '#302C27' },
+    };
+
+    const ACCENTS = {
+      bone: { id: 'bone', label: 'Bone', hex: '#F4F4F0', onHex: '#0A0A0B' },
+      sage: { id: 'sage', label: 'Sage', hex: '#A7B8A8', onHex: '#0E130E' },
+      amber: { id: 'amber', label: 'Amber', hex: '#D4A574', onHex: '#1A120A' },
+      slate: { id: 'slate', label: 'Slate', hex: '#9BB0C1', onHex: '#0C1217' },
+    };
+
+    const WALLPAPERS = {
+      pure: { id: 'pure', label: 'Pure' },
+      horizon: { id: 'horizon', label: 'Horizon' },
+      dots: { id: 'dots', label: 'Dot grid' },
+    };
+
+    const FONTS = {
+      sans: { id: 'sans', label: 'Sans', css: 'system-ui, -apple-system, Roboto, sans-serif', android: 'sans-serif-light' },
+      mono: { id: 'mono', label: 'Mono', css: 'ui-monospace, SFMono-Regular, Menlo, monospace', android: 'monospace' },
+      serif: { id: 'serif', label: 'Serif', css: 'Georgia, Cambria, serif', android: 'serif' },
+    };
+
+    const ALL_APPS = [
+      'Calculator', 'Calendar', 'Camera', 'Clock', 'Contacts', 'Files',
+      'Maps', 'Messages', 'Music', 'Notes', 'Phone', 'Photos',
+      'Podcasts', 'Reader', 'Recorder', 'Settings', 'Weather'
+    ];
+
+    const TEXT_COLORS = {
+      primary: '#F4F4F0',
+      secondary: '#A8A8A2',
+      muted: '#767672',
+      ok: '#8FA891',
+      warn: '#D4A574',
+      low: '#C97A74',
+    };
+
+    const defaultState = () => ({
+      screen: 'home',
+      miniApp: null,
+      surface: 'oled',
+      accent: 'bone',
+      wallpaper: 'pure',
+      font: 'sans',
+      align: 'left',
+      use24h: false,
+      showSeconds: false,
+      showBattery: true,
+      showNetwork: true,
+      showAlarm: true,
+      showWeather: true,
+      showUnread: true,
+      showNote: true,
+      mindfulDelay: false,
+      dnd: false,
+      wifi: true,
+      airplane: false,
+      flashlight: false,
+      charging: false,
+      lowBattery: false,
+      noteText: 'Stay present.',
+      favorites: ['Phone', 'Messages', 'Camera', 'Clock', 'Calendar', 'Notes'],
+      drawerQuery: '',
+      codeTab: 'colors',
+    });
+
+    let state = defaultState();
+    let mindfulTimer = null;
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+    }
+
+    function luminance(hex) {
+      const rgb = hexToRgb(hex).map(v => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+
+    function contrastRatio(a, b) {
+      const l1 = Math.max(luminance(a), luminance(b));
+      const l2 = Math.min(luminance(a), luminance(b));
+      return (l1 + 0.05) / (l2 + 0.05);
+    }
+
+    function formatClockParts(now) {
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      let suffix = '';
+      if (!state.use24h) {
+        suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+      }
+      const hh = state.use24h ? String(h).padStart(2, '0') : String(h);
+      return { hm: `${hh}:${m}`, s, suffix };
+    }
+
+    function formatDate(now) {
+      return now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+
+    function getBatteryInfo() {
+      const pct = state.lowBattery ? 12 : 84;
+      const label = state.charging ? `${pct}% charging` : `${pct}%`;
+      const color = state.lowBattery && !state.charging ? TEXT_COLORS.low : (state.charging ? TEXT_COLORS.ok : TEXT_COLORS.muted);
+      return { pct, label, color };
+    }
+
+    function getNetworkLabel() {
+      if (state.airplane) return 'Airplane';
+      if (state.wifi) return 'Wi-Fi';
+      return 'Mobile 5G';
+    }
+
+    function updateStatusBar() {
+      const now = new Date();
+      const { hm } = formatClockParts(now);
+      const batt = getBatteryInfo();
+      document.getElementById('statusTime').textContent = hm;
+      document.getElementById('statusBattText').textContent = `${batt.pct}%${state.charging ? ' +' : ''}`;
+      document.getElementById('statusBattText').style.color = batt.color === TEXT_COLORS.muted ? TEXT_COLORS.secondary : batt.color;
+      document.getElementById('statusDndIcon').classList.toggle('hidden', !state.dnd);
+      document.getElementById('statusWifiIcon').classList.toggle('hidden', state.airplane || !state.wifi);
+      document.getElementById('statusSignalIcon').classList.toggle('hidden', state.airplane);
+    }
+
+    function openApp(appName) {
+      if (state.mindfulDelay && ['Messages', 'Photos', 'Maps', 'Music'].includes(appName)) {
+        startMindfulPause(appName);
+        return;
+      }
+      state.miniApp = appName;
+      renderPhoneBody();
+    }
+
+    function startMindfulPause(appName) {
+      const overlay = document.getElementById('mindfulOverlay');
+      const ring = document.getElementById('mindfulRing');
+      const proceed = document.getElementById('mindfulProceed');
+      const accent = ACCENTS[state.accent];
+      document.getElementById('mindfulAppName').textContent = appName;
+      proceed.style.background = accent.hex;
+      proceed.style.color = accent.onHex;
+      proceed.classList.add('hidden');
+      overlay.classList.remove('hidden');
+
+      let count = 3;
+      ring.textContent = String(count);
+      ring.style.color = accent.hex;
+      clearInterval(mindfulTimer);
+      mindfulTimer = setInterval(() => {
+        count -= 1;
+        if (count <= 0) {
+          clearInterval(mindfulTimer);
+          ring.textContent = 'Ready';
+          proceed.classList.remove('hidden');
+        } else {
+          ring.textContent = String(count);
+        }
+      }, 900);
+
+      proceed.onclick = () => {
+        clearInterval(mindfulTimer);
+        overlay.classList.add('hidden');
+        state.miniApp = appName;
+        renderPhoneBody();
+      };
+      document.getElementById('mindfulCancel').onclick = () => {
+        clearInterval(mindfulTimer);
+        overlay.classList.add('hidden');
+      };
+    }
+
+    function renderMiniApp(appName, surf, accent) {
+      const header = `
+        <div class="flex items-center justify-between pb-3 border-b" style="border-color:${surf.border};">
+          <span class="text-lg font-light" style="color:${TEXT_COLORS.primary};">${appName}</span>
+          <button type="button" id="closeMiniApp" class="text-xs px-2.5 py-1 rounded-full border" style="border-color:${surf.border}; color:${TEXT_COLORS.secondary};">Home</button>
+        </div>
+      `;
+
+      let content = '';
+      if (appName === 'Phone') {
+        content = `
+          <div class="mt-8 text-center text-2xl font-light tracking-[0.18em] tabular-nums" style="color:${TEXT_COLORS.primary};">+91 98••• ••42</div>
+          <div class="grid grid-cols-3 gap-4 mt-8 text-center text-xl font-light tabular-nums" style="color:${TEXT_COLORS.primary};">
+            ${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k => `<div class="py-2 rounded-full" style="background:${surf.surface};">${k}</div>`).join('')}
+          </div>
+          <div class="mt-7 flex justify-center">
+            <span class="px-8 py-2.5 rounded-full text-xs font-medium" style="background:${accent.hex}; color:${accent.onHex};">Call</span>
+          </div>
+        `;
+      } else if (appName === 'Messages') {
+        content = `
+          <div class="divide-y mt-2" style="border-color:${surf.border};">
+            ${[
+              ['Ananya', 'Reached home safely.', '09:32'],
+              ['Mom', 'Call when you are free.', '08:15'],
+              ['Bank', 'Monthly statement ready.', 'Yesterday'],
+            ].map(([n, m, t]) => `
+              <div class="py-3.5" style="border-color:${surf.border};">
+                <div class="flex justify-between text-sm"><span style="color:${TEXT_COLORS.primary};">${n}</span><span class="text-xs tabular-nums" style="color:${TEXT_COLORS.muted};">${t}</span></div>
+                <div class="text-xs mt-1" style="color:${TEXT_COLORS.secondary};">${m}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (appName === 'Notes') {
+        content = `
+          <div class="mt-4 space-y-3 text-sm leading-relaxed" style="color:${TEXT_COLORS.secondary};">
+            <div class="text-xs uppercase tracking-widest" style="color:${TEXT_COLORS.muted};">Today</div>
+            <p style="color:${TEXT_COLORS.primary};">— Morning walk, 25 min</p>
+            <p>— Finish dark theme specs</p>
+            <p>— Reply to 2 quiet messages</p>
+            <p class="pt-4 border-t text-xs" style="border-color:${surf.border}; color:${TEXT_COLORS.muted};">No badges, no formatting clutter.</p>
+          </div>
+        `;
+      } else if (appName === 'Clock') {
+        const now = new Date();
+        const { hm, s } = formatClockParts(now);
+        content = `
+          <div class="mt-8 text-center">
+            <div class="text-5xl font-extralight tabular-nums" style="color:${accent.hex};">${hm}</div>
+            <div class="text-xs mt-1 tabular-nums" style="color:${TEXT_COLORS.muted};">${s} seconds</div>
+          </div>
+          <div class="mt-8 divide-y" style="border-color:${surf.border};">
+            <div class="py-3 flex justify-between items-center"><span class="text-lg font-light tabular-nums" style="color:${TEXT_COLORS.primary};">06:30</span><span class="text-xs" style="color:${accent.hex};">On · Weekdays</span></div>
+            <div class="py-3 flex justify-between items-center"><span class="text-lg font-light tabular-nums" style="color:${TEXT_COLORS.muted};">07:45</span><span class="text-xs" style="color:${TEXT_COLORS.muted};">Off · Weekend</span></div>
+          </div>
+        `;
+      } else if (appName === 'Calendar') {
+        content = `
+          <div class="mt-4 space-y-3">
+            <div class="text-xs uppercase tracking-widest" style="color:${TEXT_COLORS.muted};">Upcoming</div>
+            <div class="py-3 border-b" style="border-color:${surf.border};">
+              <div class="text-sm" style="color:${TEXT_COLORS.primary};">Design review</div>
+              <div class="text-xs mt-0.5 tabular-nums" style="color:${TEXT_COLORS.secondary};">11:00 – 11:30 · Studio</div>
+            </div>
+            <div class="py-3 border-b" style="border-color:${surf.border};">
+              <div class="text-sm" style="color:${TEXT_COLORS.primary};">Evening run</div>
+              <div class="text-xs mt-0.5 tabular-nums" style="color:${TEXT_COLORS.secondary};">18:30 · Park loop</div>
+            </div>
+          </div>
+        `;
+      } else if (appName === 'Camera') {
+        content = `
+          <div class="flex-1 flex flex-col justify-between items-center py-6">
+            <div class="w-full aspect-[3/4] rounded-2xl border flex items-center justify-center text-xs" style="border-color:${surf.border}; background:${surf.surface}; color:${TEXT_COLORS.muted};">
+              Minimal monochrome viewfinder
+            </div>
+            <div class="w-14 h-14 rounded-full border-2 flex items-center justify-center mt-5" style="border-color:${accent.hex};">
+              <div class="w-10 h-10 rounded-full" style="background:${accent.hex};"></div>
+            </div>
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="mt-10 text-center space-y-2">
+            <div class="text-sm" style="color:${TEXT_COLORS.secondary};">${appName} opens in dark monochrome mode.</div>
+            <div class="text-xs" style="color:${TEXT_COLORS.muted};">Zero notification badges · OLED safe</div>
+          </div>
+        `;
+      }
+      return `<div class="flex flex-col flex-1">${header}${content}</div>`;
+    }
+
+    function renderPhoneBody() {
+      const screen = document.getElementById('phoneScreen');
+      const body = document.getElementById('phoneBody');
+      const surf = SURFACES[state.surface];
+      const accent = ACCENTS[state.accent];
+      const font = FONTS[state.font];
+      const now = new Date();
+      const { hm, s } = formatClockParts(now);
+      const batt = getBatteryInfo();
+
+      screen.style.backgroundColor = surf.bg;
+      screen.style.fontFamily = font.css;
+      screen.classList.toggle('wall-horizon', state.wallpaper === 'horizon');
+      screen.classList.toggle('wall-dots', state.wallpaper === 'dots');
+      document.getElementById('gestureHomeBtn').style.background = accent.hex;
+
+      if (state.miniApp) {
+        body.innerHTML = renderMiniApp(state.miniApp, surf, accent);
+        document.getElementById('closeMiniApp').onclick = () => {
+          state.miniApp = null;
+          renderPhoneBody();
+        };
+        return;
+      }
+
+      const alignCls = state.align === 'center' ? 'text-center items-center' : 'text-left items-start';
+      const detailParts = [];
+      if (state.showBattery) detailParts.push(`<span style="color:${batt.color};">${batt.label}</span>`);
+      if (state.showNetwork) detailParts.push(getNetworkLabel());
+      if (state.dnd) detailParts.push(`<span style="color:${TEXT_COLORS.warn};">DND</span>`);
+      if (state.showWeather) detailParts.push('24° Clear');
+      if (state.showAlarm) detailParts.push('Alarm 06:30');
+      if (state.showUnread) detailParts.push('2 unread');
+
+      if (state.screen === 'home') {
+        body.innerHTML = `
+          <div class="flex flex-col flex-1">
+            <div class="flex flex-col ${alignCls} pt-4">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[54px] leading-none font-extralight tracking-tight tabular-nums" style="color:${accent.hex};">${hm}</span>
+                ${state.showSeconds ? `<span class="text-base font-light tabular-nums" style="color:${TEXT_COLORS.muted};">${s}</span>` : ''}
+              </div>
+              <div class="text-sm mt-2" style="color:${TEXT_COLORS.secondary};">${formatDate(now)}</div>
+              ${detailParts.length ? `<div class="text-xs mt-2.5 leading-relaxed tabular-nums" style="color:${TEXT_COLORS.muted};">${detailParts.join(' · ')}</div>` : ''}
+              <div class="w-8 h-px mt-4" style="background:${surf.border};"></div>
+              ${state.showNote ? `<button id="editNoteBtn" type="button" class="text-xs mt-3 hover:opacity-100 opacity-85 transition" style="color:${TEXT_COLORS.muted};">${escapeHtml(state.noteText || 'Tap to add a quiet note')}</button>` : ''}
+            </div>
+
+            <div class="flex-1 min-h-[28px]"></div>
+
+            <div class="flex flex-col ${alignCls} gap-0.5 mb-5">
+              ${state.favorites.map(app => `
+                <button type="button" data-launch="${app}" class="py-1.5 text-[21px] font-light tracking-wide transition hover:opacity-70" style="color:${TEXT_COLORS.primary};">${app}</button>
+              `).join('')}
+              ${state.favorites.length === 0 ? `<div class="text-xs py-2" style="color:${TEXT_COLORS.muted};">Pin apps from the Drawer</div>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 text-xs tracking-wider border-t" style="border-color:${surf.border};">
+              <button type="button" id="homeOpenDrawer" class="py-1.5 transition hover:opacity-100" style="color:${TEXT_COLORS.secondary};">Apps</button>
+              <button type="button" id="homeOpenCamera" class="py-1.5 transition hover:opacity-100" style="color:${TEXT_COLORS.muted};">Camera</button>
+              <button type="button" id="homeOpenQuick" class="py-1.5 transition hover:opacity-100" style="color:${TEXT_COLORS.muted};">Quick</button>
+            </div>
+          </div>
+        `;
+        body.querySelectorAll('[data-launch]').forEach(btn => {
+          btn.onclick = () => openApp(btn.dataset.launch);
+        });
+        const noteBtn = document.getElementById('editNoteBtn');
+        if (noteBtn) {
+          noteBtn.onclick = () => {
+            const next = prompt('Edit home focus note:', state.noteText);
+            if (next !== null) {
+              state.noteText = next.trim().slice(0, 48);
+              renderPhoneBody();
+            }
+          };
+        }
+        document.getElementById('homeOpenDrawer').onclick = () => setScreen('drawer');
+        document.getElementById('homeOpenCamera').onclick = () => openApp('Camera');
+        document.getElementById('homeOpenQuick').onclick = () => setScreen('quick');
+      } else if (state.screen === 'lock') {
+        body.innerHTML = `
+          <div class="flex flex-col flex-1 justify-between items-center text-center py-6">
+            <div class="space-y-2 mt-6">
+              <div class="text-xs uppercase tracking-[0.2em]" style="color:${TEXT_COLORS.muted};">Always on</div>
+              <div class="text-[64px] leading-none font-extralight tracking-tight tabular-nums pt-2" style="color:${accent.hex};">${hm}</div>
+              <div class="text-sm pt-1" style="color:${TEXT_COLORS.secondary};">${formatDate(now)}</div>
+              <div class="text-xs pt-2 tabular-nums" style="color:${TEXT_COLORS.muted};">
+                ${[state.showBattery ? batt.label : null, state.showWeather ? '24° Clear' : null, state.showAlarm ? 'Alarm 06:30' : null].filter(Boolean).join(' · ')}
+              </div>
+            </div>
+
+            ${state.showUnread ? `
+              <div class="w-full px-4 py-3 rounded-xl border text-left" style="border-color:${surf.border}; background:${surf.surface};">
+                <div class="flex justify-between text-xs" style="color:${TEXT_COLORS.muted};">
+                  <span>Messages</span><span class="tabular-nums">09:32</span>
+                </div>
+                <div class="text-xs mt-1" style="color:${TEXT_COLORS.primary};">Ananya · Reached home safely.</div>
+              </div>
+            ` : '<div></div>'}
+
+            <div class="w-full flex items-center justify-between pt-2 text-xs" style="color:${TEXT_COLORS.muted};">
+              <button type="button" id="lockPhone" class="px-3 py-1.5 rounded-full border" style="border-color:${surf.border};">Phone</button>
+              <span>Swipe up</span>
+              <button type="button" id="lockCam" class="px-3 py-1.5 rounded-full border" style="border-color:${surf.border};">Camera</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('lockPhone').onclick = () => openApp('Phone');
+        document.getElementById('lockCam').onclick = () => openApp('Camera');
+      } else if (state.screen === 'drawer') {
+        const q = state.drawerQuery.trim().toLowerCase();
+        const filtered = ALL_APPS.filter(a => a.toLowerCase().includes(q));
+        body.innerHTML = `
+          <div class="flex flex-col flex-1 min-h-0">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-light" style="color:${TEXT_COLORS.primary};">All Apps</span>
+              <button type="button" id="drawerDone" class="text-xs" style="color:${TEXT_COLORS.secondary};">Done</button>
+            </div>
+            <input id="drawerSearch" type="text" value="${escapeHtml(state.drawerQuery)}" placeholder="Search apps..."
+              class="mt-3 w-full px-3 py-2 rounded-lg text-xs outline-none border"
+              style="background:${surf.surface}; border-color:${surf.border}; color:${TEXT_COLORS.primary};" />
+            <div class="text-xs mt-2" style="color:${TEXT_COLORS.muted};">Click an app to pin or unpin on Home</div>
+            <div class="mt-2.5 flex-1 divide-y" style="border-color:${surf.border};">
+              ${filtered.map(app => {
+                const pinned = state.favorites.includes(app);
+                return `
+                  <button type="button" data-pin="${app}" class="w-full py-2.5 flex items-center justify-between text-left transition hover:opacity-80" style="border-color:${surf.border};">
+                    <span class="text-base font-light" style="color:${pinned ? accent.hex : TEXT_COLORS.primary};">${app}</span>
+                    <span class="text-xs" style="color:${pinned ? accent.hex : TEXT_COLORS.muted};">${pinned ? 'Pinned •' : 'Pin'}</span>
+                  </button>
+                `;
+              }).join('')}
+              ${filtered.length === 0 ? `<div class="py-8 text-center text-xs" style="color:${TEXT_COLORS.muted};">No matching apps</div>` : ''}
+            </div>
+          </div>
+        `;
+        document.getElementById('drawerDone').onclick = () => setScreen('home');
+        const input = document.getElementById('drawerSearch');
+        input.oninput = (e) => {
+          state.drawerQuery = e.target.value;
+          const pos = input.selectionStart;
+          renderPhoneBody();
+          const ni = document.getElementById('drawerSearch');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        };
+        body.querySelectorAll('[data-pin]').forEach(btn => {
+          btn.onclick = () => {
+            const app = btn.dataset.pin;
+            if (state.favorites.includes(app)) {
+              state.favorites = state.favorites.filter(x => x !== app);
+            } else if (state.favorites.length < 8) {
+              state.favorites = [...state.favorites, app];
+            }
+            renderPhoneBody();
+          };
+        });
+      } else if (state.screen === 'quick') {
+        const tiles = [
+          ['wifi', 'Wi-Fi', state.wifi && !state.airplane ? 'Connected' : 'Off'],
+          ['dnd', 'Do Not Disturb', state.dnd ? 'Silent' : 'Off'],
+          ['airplane', 'Airplane', state.airplane ? 'On' : 'Off'],
+          ['flashlight', 'Torch', state.flashlight ? 'On' : 'Off'],
+          ['charging', 'Charging', state.charging ? 'Plugged' : 'Battery'],
+          ['lowBattery', 'Low batt sim', state.lowBattery ? '12%' : '84%'],
+        ];
+        body.innerHTML = `
+          <div class="flex flex-col flex-1">
+            <div class="flex items-center justify-between pb-3 border-b" style="border-color:${surf.border};">
+              <span class="text-base font-light" style="color:${TEXT_COLORS.primary};">Quick Settings</span>
+              <button type="button" id="quickDone" class="text-xs" style="color:${TEXT_COLORS.secondary};">Done</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              ${tiles.map(([key, label, sub]) => {
+                const on = !!state[key];
+                return `
+                  <button type="button" data-q="${key}" class="p-3.5 rounded-xl border text-left transition"
+                    style="background:${on ? surf.elevated : surf.surface}; border-color:${on ? accent.hex : surf.border};">
+                    <div class="text-xs font-medium" style="color:${on ? accent.hex : TEXT_COLORS.primary};">${label}</div>
+                    <div class="text-xs mt-1" style="color:${TEXT_COLORS.muted};">${sub}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="mt-5 p-3.5 rounded-xl border space-y-1.5" style="background:${surf.surface}; border-color:${surf.border};">
+              <div class="text-xs" style="color:${TEXT_COLORS.muted};">AMOLED Brightness</div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:${surf.border};">
+                <div class="h-full w-3/5 rounded-full" style="background:${accent.hex};"></div>
+              </div>
+              <div class="text-xs pt-1" style="color:${TEXT_COLORS.secondary};">Dark theme minimizes emissive pixels to save battery.</div>
+            </div>
+          </div>
+        `;
+        document.getElementById('quickDone').onclick = () => setScreen('home');
+        body.querySelectorAll('[data-q]').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.q;
+            state[k] = !state[k];
+            updateStatusBar();
+            renderPhoneBody();
+          };
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function setScreen(s) {
+      state.screen = s;
+      state.miniApp = null;
+      renderAll();
+    }
+
+    function chipClass(active) {
+      return active
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition';
+    }
+
+    function renderControls() {
+      document.querySelectorAll('.screen-tab').forEach(btn => {
+        const active = btn.dataset.screen === state.screen;
+        btn.className = `screen-tab flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+        btn.onclick = () => setScreen(btn.dataset.screen);
+      });
+
+      document.getElementById('surfacePicker').innerHTML = Object.values(SURFACES).map(s => `
+        <button type="button" data-surf="${s.id}" class="${chipClass(state.surface === s.id)} flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full border border-white/25 inline-block" style="background:${s.bg};"></span>${s.label}
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-surf]').forEach(b => b.onclick = () => { state.surface = b.dataset.surf; renderAll(); });
+
+      document.getElementById('accentPicker').innerHTML = Object.values(ACCENTS).map(a => `
+        <button type="button" data-acc="${a.id}" class="${chipClass(state.accent === a.id)} flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/20 inline-block" style="background:${a.hex};"></span>${a.label}
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { state.accent = b.dataset.acc; renderAll(); });
+
+      document.getElementById('wallpaperPicker').innerHTML = Object.values(WALLPAPERS).map(w => `
+        <button type="button" data-wall="${w.id}" class="${chipClass(state.wallpaper === w.id)}">${w.label}</button>
+      `).join('');
+      document.querySelectorAll('[data-wall]').forEach(b => b.onclick = () => { state.wallpaper = b.dataset.wall; renderAll(); });
+
+      document.getElementById('fontPicker').innerHTML = Object.values(FONTS).map(f => `
+        <button type="button" data-font="${f.id}" class="${chipClass(state.font === f.id)}">${f.label}</button>
+      `).join('');
+      document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => { state.font = b.dataset.font; renderAll(); });
+
+      document.getElementById('alignPicker').innerHTML = ['left', 'center'].map(al => `
+        <button type="button" data-align="${al}" class="${chipClass(state.align === al)}">${al === 'left' ? 'Left' : 'Center'}</button>
+      `).join('');
+      document.querySelectorAll('[data-align]').forEach(b => b.onclick = () => { state.align = b.dataset.align; renderAll(); });
+
+      const toggles = [
+        ['use24h', '24-hour clock'],
+        ['showSeconds', 'Show seconds'],
+        ['showBattery', 'Battery %'],
+        ['showNetwork', 'Network'],
+        ['showAlarm', 'Next alarm'],
+        ['showWeather', 'Weather'],
+        ['showUnread', 'Unread count'],
+        ['showNote', 'Focus note'],
+        ['mindfulDelay', 'Mindful pause'],
+      ];
+      document.getElementById('detailToggles').innerHTML = toggles.map(([k, label]) => `
+        <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer select-none">
+          <input type="checkbox" data-toggle="${k}" ${state[k] ? 'checked' : ''} class="accent-[var(--primary)]" />
+          <span class="text-[var(--foreground)]">${label}</span>
+        </label>
+      `).join('');
+      document.querySelectorAll('[data-toggle]').forEach(inp => {
+        inp.onchange = () => { state[inp.dataset.toggle] = inp.checked; renderAll(); };
+      });
+    }
+
+    function renderContrast() {
+      const surf = SURFACES[state.surface];
+      const accent = ACCENTS[state.accent];
+      document.getElementById('contrastSummary').textContent = `WCAG on ${surf.bg}`;
+
+      const items = [
+        ['Primary Text', TEXT_COLORS.primary],
+        ['Accent Tone', accent.hex],
+        ['Secondary', TEXT_COLORS.secondary],
+        ['Muted Meta', TEXT_COLORS.muted],
+      ];
+
+      document.getElementById('contrastGrid').innerHTML = items.map(([label, hex]) => {
+        const ratio = contrastRatio(hex, surf.bg);
+        const grade = ratio >= 7 ? 'AAA' : (ratio >= 4.5 ? 'AA' : 'AA Lg');
+        return `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="w-4 h-4 rounded-full border border-white/20" style="background:${hex};"></span>
+              <span class="text-xs font-medium text-[var(--foreground)]">${grade}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${label}</div>
+            <div class="text-sm font-mono tabular-nums text-[var(--foreground)]">${ratio.toFixed(1)}:1</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildExportCode() {
+      const surf = SURFACES[state.surface];
+      const accent = ACCENTS[state.accent];
+      const font = FONTS[state.font];
+
+      if (state.codeTab === 'colors') {
+        return {
+          filename: 'colors.xml',
+          content: `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Still Minimalist Dark · ${surf.label} + ${accent.label} -->
+    <color name="still_bg">#FF${surf.bg.slice(1)}</color>
+    <color name="still_surface">#FF${surf.surface.slice(1)}</color>
+    <color name="still_surface_elevated">#FF${surf.elevated.slice(1)}</color>
+    <color name="still_border_hairline">#FF${surf.border.slice(1)}</color>
+
+    <color name="still_text_primary">#FFF4F4F0</color>
+    <color name="still_text_secondary">#FFA8A8A2</color>
+    <color name="still_text_muted">#FF767672</color>
+    <color name="still_accent">#FF${accent.hex.slice(1)}</color>
+
+    <color name="still_status_ok">#FF8FA891</color>
+    <color name="still_status_warn">#FFD4A574</color>
+    <color name="still_status_low">#FFC97A74</color>
+</resources>`
+        };
+      }
+      if (state.codeTab === 'themes') {
+        return {
+          filename: 'themes.xml',
+          content: `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Still.MinimalistDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/still_bg</item>
+        <item name="android:colorBackground">@color/still_bg</item>
+        <item name="android:colorPrimary">@color/still_accent</item>
+        <item name="android:colorAccent">@color/still_accent</item>
+        <item name="android:textColorPrimary">@color/still_text_primary</item>
+        <item name="android:textColorSecondary">@color/still_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">${font.android}</item>
+    </style>
+</resources>`
+        };
+      }
+      if (state.codeTab === 'compose') {
+        return {
+          filename: 'Theme.kt',
+          content: `package app.still.minimalist.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+
+private val StillColorScheme = darkColorScheme(
+    primary = Color(0xFF${accent.hex.slice(1)}),
+    onPrimary = Color(0xFF${accent.onHex.slice(1)}),
+    secondary = Color(0xFFA8A8A2),
+    background = Color(0xFF${surf.bg.slice(1)}),
+    onBackground = Color(0xFFF4F4F0),
+    surface = Color(0xFF${surf.surface.slice(1)}),
+    onSurface = Color(0xFFF4F4F0),
+    surfaceVariant = Color(0xFF${surf.elevated.slice(1)}),
+    outline = Color(0xFF${surf.border.slice(1)}),
+    error = Color(0xFFC97A74),
+)
+
+@Composable
+fun StillMinimalistDarkTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = StillColorScheme, content = content)
+}`
+        };
+      }
+      return {
+        filename: 'tokens.json',
+        content: JSON.stringify({
+          name: 'Still — Minimalist Dark Android Theme',
+          surface: surf.id,
+          accent: accent.id,
+          wallpaper: state.wallpaper,
+          font: state.font,
+          alignment: state.align,
+          palette: {
+            background: surf.bg,
+            surface: surf.surface,
+            surfaceElevated: surf.elevated,
+            border: surf.border,
+            accent: accent.hex,
+            textPrimary: TEXT_COLORS.primary,
+            textSecondary: TEXT_COLORS.secondary,
+            textMuted: TEXT_COLORS.muted,
+          },
+          essentials: {
+            use24h: state.use24h,
+            showSeconds: state.showSeconds,
+            showBattery: state.showBattery,
+            showNetwork: state.showNetwork,
+            showAlarm: state.showAlarm,
+            showWeather: state.showWeather,
+            showUnread: state.showUnread,
+            showNote: state.showNote,
+            mindfulDelay: state.mindfulDelay,
+          }
+        }, null, 2)
+      };
+    }
+
+    function renderCode() {
+      document.querySelectorAll('.code-tab').forEach(btn => {
+        const active = btn.dataset.code === state.codeTab;
+        btn.className = `code-tab px-2.5 py-1 rounded-md text-xs font-medium transition ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }`;
+        btn.onclick = () => { state.codeTab = btn.dataset.code; renderCode(); };
+      });
+      const { content } = buildExportCode();
+      document.getElementById('codeOutput').textContent = content;
+    }
+
+    function renderAll() {
+      updateStatusBar();
+      renderPhoneBody();
+      renderControls();
+      renderContrast();
+      renderCode();
+    }
+
+    document.getElementById('gestureHomeBtn').onclick = () => setScreen('home');
+    document.getElementById('resetBtn').onclick = () => { state = defaultState(); renderAll(); };
+
+    document.getElementById('copyCodeBtn').onclick = async () => {
+      const { content } = buildExportCode();
+      const btn = document.getElementById('copyCodeBtn');
+      try {
+        await navigator.clipboard.writeText(content);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Select text';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+    };
+
+    document.getElementById('downloadCodeBtn').onclick = () => {
+      const { filename, content } = buildExportCode();
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    renderAll();
+    setInterval(() => {
+      updateStatusBar();
+      if (state.showSeconds && !state.miniApp && (state.screen === 'home' || state.screen === 'lock')) {
+        renderPhoneBody();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

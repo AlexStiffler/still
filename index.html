@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Still — Minimalist Android launcher</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0c0c;color:#f4f4f0;font:16px Arial,sans-serif;--accent:#b6cbb9}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}header,footer,main{width:min(88%,1120px);margin:auto}header,footer,nav,.actions,.palette,.status{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{height:86px;font-size:14px;border-bottom:1px solid #ffffff20}footer{border:0;border-top:1px solid #ffffff20;color:#b2bbb6}strong{font-size:24px;letter-spacing:-1px}strong:before{content:"";display:inline-block;width:17px;height:17px;border-radius:50%;border:2px solid var(--accent);margin-right:10px;vertical-align:-1px}
+main{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - 86px);padding:60px 0;animation:enter .65s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){main{animation:none}}
+small,label{font:12px monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(96px,12vw,178px);letter-spacing:-.085em;font-weight:500;line-height:1;margin:18px 0 26px -.05em}p{color:#b5bcb8;font-size:clamp(18px,1.6vw,22px);line-height:1.55;max-width:425px;margin:0}
+.actions,.palette{justify-content:flex-start;margin-top:36px;font-size:15px}.actions a{padding:16px 0}.actions a:first-child{background:var(--accent);padding:16px 23px;color:#0a100e;border-radius:30px;font-weight:bold}.actions a:hover{opacity:.8}
+.palette{margin-top:60px;gap:5px}label{margin-right:12px}button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;min-height:44px}button:hover{color:var(--accent)}.palette button{width:44px;border-radius:50%;background:radial-gradient(circle,var(--tone) 44%,transparent 47%)}button[aria-pressed=true]{outline:1px solid var(--accent);outline-offset:-4px}
+aside{display:grid;place-items:center;position:relative;isolation:isolate}aside:before{content:"";position:absolute;inset:-9% -10%;z-index:-1;background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%)}
+article{background:#080909;border:2px solid #646965;box-shadow:inset 0 0 0 5px #000,0 24px 45px #0009;border-radius:43px;width:min(100%,306px);height:612px;padding:22px 28px;display:flex;flex-direction:column;position:relative}article:before{content:"";position:absolute;left:48%;width:11px;height:11px;border-radius:50%;background:#151717;box-shadow:inset 0 0 4px black}article:after{content:"";background:#ccc;width:85px;height:4px;border-radius:4px;margin:9px auto -8px}
+.status{font-size:12px;color:#c0c4c1}time{display:block;font:300 78px/1.2 'Segoe UI',sans-serif;letter-spacing:-5px;margin-top:50px;color:var(--accent)}#date,.note,nav{font-size:14px;color:#aaaeab}.note{margin:38px 0 0;border-left:2px solid var(--accent);padding-left:12px}.list{margin:auto 0 16px;font-size:21px;line-height:1.85}nav{border-top:1px solid #222;padding-top:4px}nav button{padding:0}input{width:100%;background:#191b1b;border:0;padding:12px;color:white;font-size:16px;margin:16px 0;border-radius:9px}
+@media(max-width:760px){main{grid-template-columns:100%;gap:52px;padding:44px 0}header,footer{height:70px;font-size:13px}aside:before{inset:-6%}.palette{margin-top:26px}.actions{gap:16px;font-size:14px;flex-wrap:wrap;margin-top:22px}.actions a:first-child{padding:15px 18px}footer{gap:8px}label{font-size:10px;margin-right:0}}
+</style>
+<header><strong>Still</strong><a href="https://github.com/AlexStiffler/still">View on GitHub ↗</a></header>
+<main><section><small>Android launcher &nbsp; / &nbsp; 8.0+</small><h1>Still</h1>
+<p>A quieter home screen for Android. Keep the time, a focus note and your favorite apps in view. Leave the badges behind.</p>
+<div class="actions"><a href="https://github.com/AlexStiffler/still/archive/refs/heads/main.zip">Get source ↓</a><a href="https://github.com/AlexStiffler/still/blob/main/BUILD.md">Build guide ↗</a></div>
+<div class="palette"><label>Accent</label></div></section>
+<aside aria-label="Interactive launcher preview"><article><div class="status">Wi-Fi <span>84%</span></div>
+<div id="home"><time></time><div id="date"></div><div class="note">Take a walk before lunch.</div></div>
+<input hidden placeholder="Search apps" aria-label="Search sample apps">
+<div class="list"></div><nav><button id="apps">All apps ↑</button><button id="theme">Theme ◐</button></nav></article></aside></main>
+<footer><a href="https://akhilsharma.co/">By Akhil Sharma ↗</a><a href="https://github.com/AlexStiffler/still/tree/main/wallpapers">AMOLED wallpapers ↗</a></footer>
+<script>
+const q=s=>document.querySelector(s),colors={'Sage mist':'#a7b8a8','Bone white':'#f4f4f0','Warm amber':'#d4a574','Cool slate':'#9bb0c1'};
+let current=0;
+Object.entries(colors).forEach(([name,color],i)=>{
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--tone',color);
+ b.onclick=()=>{current=i;document.body.style.setProperty('--accent',color);document.querySelectorAll('.palette button').forEach(x=>x.setAttribute('aria-pressed',x===b))};q('.palette').append(b)
+});
+const tones=document.querySelectorAll('.palette button');tones[0].click();q('#theme').onclick=()=>tones[(current+1)%tones.length].click();
+function tick(){const d=new Date();q('time').textContent=d.toTimeString().slice(0,5);q('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',month:'long',day:'numeric'})}tick();setInterval(tick,10000);
+const field=q('input'),favorites=['Phone','Messages','Camera','Music'];
+function render(){q('.list').innerText=field.hidden?favorites.join('\n'):[...favorites,'Calendar','Clock','Files','Maps','Notes','Settings'].sort().filter(x=>x.toLowerCase().includes(field.value.toLowerCase())).join('\n')||'No matches'}
+q('#apps').onclick=()=>{field.hidden=!field.hidden;q('#home').hidden=!field.hidden;field.value='';q('#apps').textContent=field.hidden?'All apps ↑':'Home ↓';render();if(!field.hidden)field.focus()};field.oninput=render;render()
+</script></html>

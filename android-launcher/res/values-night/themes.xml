@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Still.MinimalistDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/still_bg_oled</item>
+        <item name="android:colorBackground">@color/still_bg_oled</item>
+        <item name="android:colorPrimary">@color/still_accent_bone</item>
+        <item name="android:colorAccent">@color/still_accent_bone</item>
+        <item name="android:textColorPrimary">@color/still_text_primary</item>
+        <item name="android:textColorSecondary">@color/still_text_secondary</item>
+        <item name="android:textColorHint">@color/still_text_muted</item>
+        <item name="android:statusBarColor">@color/still_transparent</item>
+        <item name="android:navigationBarColor">@color/still_transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

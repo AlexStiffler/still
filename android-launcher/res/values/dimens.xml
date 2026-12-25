@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="still_screen_padding_h">28dp</dimen>
+    <dimen name="still_screen_padding_top">40dp</dimen>
+    <dimen name="still_screen_padding_bottom">28dp</dimen>
+    <dimen name="still_clock_size">64sp</dimen>
+    <dimen name="still_clock_seconds_size">20sp</dimen>
+    <dimen name="still_date_size">15sp</dimen>
+    <dimen name="still_meta_size">13sp</dimen>
+    <dimen name="still_app_item_size">22sp</dimen>
+    <dimen name="still_app_item_vertical">12dp</dimen>
+    <dimen name="still_drawer_item_size">18sp</dimen>
+    <dimen name="still_section_gap">28dp</dimen>
+    <dimen name="still_hairline">1dp</dimen>
+    <dimen name="still_radius_sm">8dp</dimen>
+    <dimen name="still_radius_md">14dp</dimen>
+</resources>

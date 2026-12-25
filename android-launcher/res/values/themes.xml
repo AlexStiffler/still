@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Still.MinimalistDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/still_bg_oled</item>
+        <item name="android:colorBackground">@color/still_bg_oled</item>
+        <item name="android:colorPrimary">@color/still_accent_bone</item>
+        <item name="android:colorAccent">@color/still_accent_bone</item>
+        <item name="android:textColorPrimary">@color/still_text_primary</item>
+        <item name="android:textColorSecondary">@color/still_text_secondary</item>
+        <item name="android:textColorHint">@color/still_text_muted</item>
+        <item name="android:statusBarColor">@color/still_transparent</item>
+        <item name="android:navigationBarColor">@color/still_transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+    </style>
+
+    <style name="Text.Still.Clock" parent="@android:style/TextAppearance.Material.Display3">
+        <item name="android:textSize">@dimen/still_clock_size</item>
+        <item name="android:textColor">@color/still_text_primary</item>
+        <item name="android:fontFamily">sans-serif-thin</item>
+        <item name="android:letterSpacing">-0.03</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="Text.Still.Date" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">@dimen/still_date_size</item>
+        <item name="android:textColor">@color/still_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="Text.Still.Meta" parent="@android:style/TextAppearance.Material.Caption">
+        <item name="android:textSize">@dimen/still_meta_size</item>
+        <item name="android:textColor">@color/still_text_muted</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="Text.Still.AppItem" parent="@android:style/TextAppearance.Material.Title">
+        <item name="android:textSize">@dimen/still_app_item_size</item>
+        <item name="android:textColor">@color/still_text_primary</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+</resources>

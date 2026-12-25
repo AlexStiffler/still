@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Still Minimalist Dark Palette (AMOLED-first default) -->
+    <color name="still_bg_oled">#FF000000</color>
+    <color name="still_bg_graphite">#FF0B0B0C</color>
+    <color name="still_bg_obsidian">#FF0D0C0A</color>
+
+    <color name="still_surface">#FF0A0A0B</color>
+    <color name="still_surface_elevated">#FF141416</color>
+    <color name="still_border_hairline">#FF222225</color>
+
+    <!-- Text hierarchy -->
+    <color name="still_text_primary">#FFF4F4F0</color>
+    <color name="still_text_secondary">#FFA8A8A2</color>
+    <color name="still_text_muted">#FF767672</color>
+    <color name="still_text_disabled">#FF4A4A47</color>
+
+    <!-- Calm accent presets -->
+    <color name="still_accent_bone">#FFF4F4F0</color>
+    <color name="still_accent_sage">#FFA7B8A8</color>
+    <color name="still_accent_amber">#FFD4A574</color>
+    <color name="still_accent_slate">#FF9BB0C1</color>
+
+    <!-- Restrained status tokens -->
+    <color name="still_status_ok">#FF8FA891</color>
+    <color name="still_status_warn">#FFD4A574</color>
+    <color name="still_status_low">#FFC97A74</color>
+
+    <!-- Ripple & overlays -->
+    <color name="still_ripple">#1AF4F4F0</color>
+    <color name="still_transparent">#00000000</color>
+</resources>

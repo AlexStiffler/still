@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Still Minimalist</string>
+    <string name="search_hint">Search apps...</string>
+    <string name="all_apps">Apps</string>
+    <string name="settings_label">Theme</string>
+    <string name="back_home">Back</string>
+    <string name="no_alarm">No alarm</string>
+    <string name="empty_drawer">No matching apps</string>
+    <string name="default_note">Stay present.</string>
+</resources>
