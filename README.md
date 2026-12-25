@@ -6,7 +6,7 @@ A calm, distraction-free dark theme and native minimalist launcher for Android. 
 
 | Path | Description |
 | --- | --- |
-| [Build guide](BUILD.md) | Source only. Build the APK locally for Android 8.0 or later. |
+| [Build guide](BUILD.md) | [Download the signed APK](https://github.com/AlexStiffler/still/releases/download/v1.0.0/StillMinimalistDark-v1.0.0.apk) for Android 8.0 or later. Local builds use a separate debug key. |
 | `android-launcher/` | Full native Android source (`MainActivity.java`, `ThemePrefs.java`, `AndroidManifest.xml`, `res/values/`, `res/values-night/`) |
 | `compose-theme/` | Drop-in Jetpack Compose Material 3 theme (`Color.kt`, `Type.kt`, `Shape.kt`, `Theme.kt`) |
 | `wallpapers/` | Three `1440×3200` dark wallpapers (`still-oled-pure.png`, `still-horizon-dark.png`, `still-dotgrid-dark.png`) |
@@ -33,7 +33,7 @@ A calm, distraction-free dark theme and native minimalist launcher for Android. 
 ## Installing the Launcher APK on an Android Phone
 
 ```bash
-adb install -r build/StillMinimalistDark-v1.0.0.apk
+adb install -r StillMinimalistDark-v1.0.0.apk
 ```
 
 After installation:

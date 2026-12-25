@@ -13,16 +13,45 @@ aside{display:grid;place-items:center;position:relative;isolation:isolate}aside:
 article{background:#080909;border:2px solid #646965;box-shadow:inset 0 0 0 5px #000,0 24px 45px #0009;border-radius:43px;width:min(100%,306px);height:612px;padding:22px 28px;display:flex;flex-direction:column;position:relative}article:before{content:"";position:absolute;left:48%;width:11px;height:11px;border-radius:50%;background:#151717;box-shadow:inset 0 0 4px black}article:after{content:"";background:#ccc;width:85px;height:4px;border-radius:4px;margin:9px auto -8px}
 .status{font-size:12px;color:#c0c4c1}time{display:block;font:300 78px/1.2 'Segoe UI',sans-serif;letter-spacing:-5px;margin-top:50px;color:var(--accent)}#date,.note,nav{font-size:14px;color:#aaaeab}.note{margin:38px 0 0;border-left:2px solid var(--accent);padding-left:12px}.list{margin:auto 0 16px;font-size:21px;line-height:1.85}nav{border-top:1px solid #222;padding-top:4px}nav button{padding:0}input{width:100%;background:#191b1b;border:0;padding:12px;color:white;font-size:16px;margin:16px 0;border-radius:9px}
 @media(max-width:760px){main{grid-template-columns:100%;gap:52px;padding:44px 0}header,footer{height:70px;font-size:13px}aside:before{inset:-6%}.palette{margin-top:26px}.actions{gap:16px;font-size:14px;flex-wrap:wrap;margin-top:22px}.actions a:first-child{padding:15px 18px}footer{gap:8px}label{font-size:10px;margin-right:0}}
+
+.band{width:min(88%,1120px);margin:auto;padding:clamp(64px,9vw,120px) 0;border-top:1px solid #ffffff22}
+h2{font-weight:400;font-size:clamp(38px,5vw,72px);letter-spacing:-.055em;margin:18px 0 48px;line-height:1.06}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+h3{font-weight:500;font-size:23px;letter-spacing:-.035em;margin:20px 0 10px}
+.band p{font-size:17px}.band a{color:var(--accent);display:inline-flex;align-items:center;min-height:48px}.band a:hover{text-decoration:underline}
+.trio img{width:100%;height:clamp(240px,30vw,390px);object-fit:cover;border:1px solid #ffffff29;border-radius:18px}
+.trio a.wall{display:grid;gap:16px}.wall span{display:flex;justify-content:space-between}
+details{border-bottom:1px solid #ffffff22;padding:12px 0}
+summary{cursor:pointer;font-size:20px;padding:16px 0}details p{max-width:740px;margin-bottom:22px}
+#install{scroll-margin-top:12px}.band .more{margin-top:32px}
+@media(max-width:760px){.trio{grid-template-columns:1fr;gap:34px}.trio img{height:280px}.actions{gap:12px;font-size:14px}.actions a:first-child{padding:15px}.band p{max-width:none}}
 </style>
 <header><strong>Still</strong><a href="https://github.com/AlexStiffler/still">View on GitHub ↗</a></header>
 <main><section><small>Android launcher &nbsp; / &nbsp; 8.0+</small><h1>Still</h1>
 <p>A quieter home screen for Android. Keep the time, a focus note and your favorite apps in view. Leave the badges behind.</p>
-<div class="actions"><a href="https://github.com/AlexStiffler/still/archive/refs/heads/main.zip">Get source ↓</a><a href="https://github.com/AlexStiffler/still/blob/main/BUILD.md">Build guide ↗</a></div>
+<div class="actions"><a href="https://github.com/AlexStiffler/still/releases/download/v1.0.0/StillMinimalistDark-v1.0.0.apk">Download APK ↓</a><a href="#install">How to install ↓</a></div>
 <div class="palette"><label>Accent</label></div></section>
 <aside aria-label="Interactive launcher preview"><article><div class="status">Wi-Fi <span>84%</span></div>
 <div id="home"><time></time><div id="date"></div><div class="note">Take a walk before lunch.</div></div>
 <input hidden placeholder="Search apps" aria-label="Search sample apps">
 <div class="list"></div><nav><button id="apps">All apps ↑</button><button id="theme">Theme ◐</button></nav></article></aside></main>
+
+<section class="band"><small>Home screen</small><h2>Choose what stays in sight.</h2>
+<div class="trio">
+<div><small>01 / Favorites</small><h3>Pin up to eight apps</h3><p>Open Apps and hold a name to pin it. Keep the rest one search away in the app drawer.</p></div>
+<div><small>02 / Focus</small><h3>Leave yourself a note</h3><p>Tap the line below the clock to write a reminder. Change it whenever your priorities shift.</p></div>
+<div><small>03 / Theme</small><h3>Set the clock and colors</h3><p>Pick one of three dark backgrounds and four accent colors. Switch to a 24-hour clock or hide the seconds.</p></div></div></section>
+<section class="band" id="install"><small>Setup / Android 8.0 or later</small><h2>Make Still your home screen.</h2>
+<div class="trio">
+<div><small>01</small><h3>Download Still 1.0.0</h3><p>Open the signed APK on your Android phone. You can check the file hash on GitHub before installing.</p><a href="https://github.com/AlexStiffler/still/releases/download/v1.0.0/StillMinimalistDark-v1.0.0.apk">Download APK ↓</a></div>
+<div><small>02</small><h3>Install the launcher</h3><p>Tap Install. If Android asks, allow your browser or file manager to install this app. Turn that permission off again afterward.</p></div>
+<div><small>03</small><h3>Choose Still Minimalist</h3><p>In Settings, open Apps → Default apps → Home app. Select Still Minimalist, then go Home.</p></div></div>
+<a class="more" href="https://github.com/AlexStiffler/still/releases/tag/v1.0.0">Release notes and SHA-256 ↗</a></section>
+<section class="band" id="wallpapers"><small>Wallpapers / 1440 × 3200 PNG</small><h2>Three shades of dark.</h2><div class="trio"><a class="wall" download href="wallpapers/still-horizon-dark.png"><img loading="lazy" alt="" src="wallpapers/still-horizon-dark.png"><span>Horizon <b>↓</b></span></a><a class="wall" download href="wallpapers/still-dotgrid-dark.png"><img loading="lazy" alt="" src="wallpapers/still-dotgrid-dark.png"><span>Dot grid <b>↓</b></span></a><a class="wall" download href="wallpapers/still-oled-pure.png"><img loading="lazy" alt="" src="wallpapers/still-oled-pure.png"><span>Pure black <b>↓</b></span></a></div></section>
+<section class="band"><small>FAQ</small><h2>Before you switch.</h2>
+<details><summary>Can I go back to my old launcher?</summary><p>Yes. Choose your previous launcher under Settings → Apps → Default apps → Home app. You can then uninstall Still like any other app.</p></details>
+<details><summary>What does Still need access to?</summary><p>Still requests visibility into installed apps for the drawer, network status for the connection indicator and notification policy access for Do Not Disturb status. The launcher does not request internet permission.</p></details>
+<details><summary>Can I use the theme in my own app?</summary><p>The source includes Material 3 theme files for Jetpack Compose, XML resources and design tokens.</p><a href="https://github.com/AlexStiffler/still/archive/refs/heads/main.zip">Download source ↓</a></details></section>
 <footer><a href="https://akhilsharma.co/">By Akhil Sharma ↗</a><a href="https://github.com/AlexStiffler/still/tree/main/wallpapers">AMOLED wallpapers ↗</a></footer>
 <script>
 const q=s=>document.querySelector(s),colors={'Sage mist':'#a7b8a8','Bone white':'#f4f4f0','Warm amber':'#d4a574','Cool slate':'#9bb0c1'};
